@@ -178,7 +178,14 @@ def main():
         ], stdin=subprocess.PIPE)
 
     with sync_playwright() as p:
-        browser = p.webkit.launch()
+        try:
+            browser = p.webkit.launch()
+        except Exception:
+            mac_chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+            if os.path.exists(mac_chrome):
+                browser = p.chromium.launch(executable_path=mac_chrome, args=["--ignore-gpu-blocklist"])
+            else:
+                raise
         page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=SCALE)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))

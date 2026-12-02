@@ -20,8 +20,21 @@ ap.add_argument("--scale", type=float, default=1.0)
 ap.add_argument("--browser", choices=["webkit", "chromium"], default="webkit")
 a = ap.parse_args()
 
+def _launch_browser(p, kind):
+    import os
+    mac_chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    try:
+        if kind == "webkit":
+            return p.webkit.launch()
+        return p.chromium.launch(args=["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--ignore-gpu-blocklist"])
+    except Exception:
+        if os.path.exists(mac_chrome):
+            return p.chromium.launch(executable_path=mac_chrome, args=["--ignore-gpu-blocklist"])
+        raise
+
+
 with sync_playwright() as p:
-    b = p.webkit.launch() if a.browser == "webkit" else p.chromium.launch(args=["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--ignore-gpu-blocklist"])
+    b = _launch_browser(p, a.browser)
     pg = b.new_page(viewport={"width": a.w, "height": a.h}, device_scale_factor=a.scale)
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
