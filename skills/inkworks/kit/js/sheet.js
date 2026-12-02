@@ -26,6 +26,10 @@ export function createSheet(mech, { layout: forcedLayout } = {}) {
   const CYCLE = mech.cycle;
   const EPS = CYCLE / 180;                       // land a hair inside a phase, not on its edge
   const P = mech.phases;
+  const isAr = /[\u0600-\u06FF]/.test(mech.meta.title || '');
+  const dir = q.get('dir') || mech.meta.dir || (isAr ? 'rtl' : '');
+  if (dir) document.documentElement.dir = dir;
+  if (mech.meta.lang || isAr) document.documentElement.lang = mech.meta.lang || 'ar';
   document.documentElement.style.setProperty('--n-phases', P.length);
   P.forEach((p, k) => document.documentElement.style.setProperty(`--ph${k}`, p.color));
   if (mech.meta.pageTitle) document.title = mech.meta.pageTitle;
@@ -391,7 +395,7 @@ export function createSheet(mech, { layout: forcedLayout } = {}) {
   const leaderSvg = $('leaders');
   const SVGNS = 'http://www.w3.org/2000/svg';
   CALLOUTS.forEach((c) => {
-    c.el = h(`<div class="callout"><span class="bn">${c.n}</span><span class="nm">${esc(c.name)}</span></div>`);
+    c.el = h(`<div class="callout" dir="ltr"><span class="bn">${c.n}</span><span class="nm" dir="auto">${esc(c.name)}</span></div>`);
     calloutLayer.appendChild(c.el);
     c.line = document.createElementNS(SVGNS, 'polyline');
     c.line.setAttribute('fill', 'none');
@@ -524,8 +528,9 @@ export function createSheet(mech, { layout: forcedLayout } = {}) {
       fy = (head ? head.bottom : card.top) - r.top + 8;
       fh = (foot ? foot.top : card.bottom) - r.top - 8 - fy;
     } else if (innerWidth > 960) {
-      const left = rect('.phase-panel'), right = rect('.instr-panel'), head = rect('.topbar'), foot = rect('.chart-panel');
-      fx = left.right + 10; fw = right.left - 10 - fx;
+      const pA = rect('.phase-panel'), pB = rect('.instr-panel'), head = rect('.topbar'), foot = rect('.chart-panel');
+      const leftEdge = Math.min(pA.right, pB.right), rightEdge = Math.max(pA.left, pB.left);
+      fx = leftEdge + 10; fw = rightEdge - 10 - fx;
       fy = head.bottom + 4; fh = foot.top - 8 - fy;
     }
     Object.assign(free, { x: fx, y: fy, w: fw, h: fh });

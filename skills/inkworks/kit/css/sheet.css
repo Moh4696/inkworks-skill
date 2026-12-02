@@ -12,9 +12,9 @@
   --pw: #e5482f;
   --ex: #7b8494;
   --sheet-pad: 30px;
-  --sans: "Geist", "Helvetica Neue", system-ui, sans-serif;
+  --sans: "Geist", "Helvetica Neue", "Geeza Pro", "SF Arabic", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, Menlo, monospace;
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --serif: "Instrument Serif", "Iowan Old Style", "Geeza Pro", "SF Arabic", Georgia, serif;
 }
 
 * { box-sizing: border-box; }
@@ -348,3 +348,10 @@ body[data-layout="figure"] .stage { position: fixed; inset: 0; height: auto; z-i
   .ctrl-inline input { width: 110px; }
   .orbit-hint { display: none; }
 }
+
+/* ---------- RTL / Arabic drafting sheets ---------- */
+.callout .nm { unicode-bidi: plaintext; }
+[dir="rtl"] h1 em, [dir="rtl"] .phase-num { font-style: normal; }
+[dir="rtl"] .seg-mini, [dir="rtl"] .key, [dir="rtl"] .orbit-hint { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .phase-list li + li, [dir="rtl"] .seg button + button, [dir="rtl"] .tb-grid div + div { border-left: 0; border-right: 1px solid var(--rule); }
+[dir="rtl"] .fig-title { text-align: left; }
