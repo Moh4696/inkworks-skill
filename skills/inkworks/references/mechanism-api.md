@@ -1,6 +1,6 @@
 # Mechanism file API
 
-A mechanism is one ES module in `kit/js/mechanisms/` that default-exports a plain object. The page (`kit/js/sheet.js`) reads its metadata to build the DOM, calls `build(kit, api)` once, then calls `model.pose(theta, dt, state)` every frame. `starter.js` is the shortest complete example; `engine.js` shows several instances, `pump.js` shows moving phase bounds, mechanism state and an action button.
+A mechanism is one ES module in `kit/js/mechanisms/` that default-exports a plain object. The page (`kit/js/sheet.js`) reads its metadata to build the DOM, calls `build(kit, api)` once, then calls `model.pose(theta, dt, state)` every frame. `starter.js` is the shortest complete example; `engine.js` shows several instances; `pump.js` shows moving phase bounds, mechanism state and an action button.
 
 ## Top-level fields
 
